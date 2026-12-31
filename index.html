@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA MOTORS — Bespoke Automotive Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-elevated: #17171d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 175, 55, 0.35);
+      --text: #f4f2ed;
+      --muted: #9a9891;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --radius: 4px;
+      --serif: 'Cinzel', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 6vw;
+      transition: background 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(8, 8, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+      padding: 16px 6vw;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.28em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: var(--radius);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #08080a;
+      border-color: var(--gold);
+    }
+
+    .btn-solid {
+      background: var(--gold);
+      color: #08080a;
+      border-color: var(--gold);
+    }
+
+    .btn-solid:hover {
+      background: #e5c358;
+      border-color: #e5c358;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 6vw 10vh;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.2) 45%, rgba(8, 8, 10, 0.94) 100%),
+        url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.09); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: #c8c5bd;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stat {
+      padding: 36px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-value {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 110px 6vw;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* Car Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d0d10;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(8, 8, 10, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+    }
+
+    .card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .card-price {
+      color: var(--gold);
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 20px;
+    }
+
+    .card-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 18px;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-item strong {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Craftsmanship Split */
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .split-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .split-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .split-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 34px;
+    }
+
+    .feature-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      color: #d6d3cb;
+    }
+
+    .feature-list li span {
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* CTA Banner */
+    .cta {
+      text-align: center;
+      padding: 120px 6vw;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+        var(--bg);
+    }
+
+    .cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 34px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(16px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 10, 0.85);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 32px;
+    }
+
+    .modal-body h3 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .modal-price {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-desc {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-grid input:focus,
+    .form-grid select:focus,
+    .form-grid textarea:focus {
+      border-color: var(--gold);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav a.hide-mobile { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .split { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <a href="#" class="brand"><span>◆</span> AURELIA</a>
+    <nav>
+      <a href="#collection" class="hide-mobile">Collection</a>
+      <a href="#atelier" class="hide-mobile">Atelier</a>
+      <a href="#private-viewing" class="hide-mobile">Concierge</a>
+      <button class="btn" onclick="openBooking()">Book Viewing</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="eyebrow">Est. 2026 · Geneva & Monaco</div>
+        <h1>Sculpted for the Discerning Few</h1>
+        <p>
+          A curated gallery of rare grand tourers, bespoke hypercars, and collector-grade masterpieces—acquired, inspected, and delivered with absolute discretion.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-solid">Explore Collection</a>
+          <button class="btn" onclick="openBooking()">Private Consultation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">142</div>
+        <div class="stat-label">Vehicles Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24</div>
+        <div class="stat-label">Global Sanctuaries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Provenance Verified</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">White-Glove Concierge</div>
+      </div>
+    </div>
+
+    <!-- Collection -->
+    <section id="collection">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Curated Inventory</div>
+          <h2>The Signature Collection</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="hypercar">Hypercars</button>
+          <button class="filter-btn" data-filter="gt">Grand Tourers</button>
+          <button class="filter-btn" data-filter="suv">Luxury SUV</button>
+          <button class="filter-btn" data-filter="electric">Electric</button>
+        </div>
+      </div>
+
+      <div class="grid" id="carGrid"></div>
+    </section>
+
+    <!-- Atelier Split Section -->
+    <section id="atelier" class="split reveal">
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="Bespoke automotive craftsmanship" />
+      </div>
+      <div class="split-text">
+        <div class="eyebrow">The Atelier</div>
+        <h2>Beyond Acquisition, Total Stewardship</h2>
+        <p>
+          Every automobile in the Aurelia vault undergoes a 240-point forensic inspection, factory provenance validation, and concours-level detailing before it ever meets its next custodian.
+        </p>
+        <ul class="feature-list">
+          <li>Enclosed Global Air & Sea Transport <span>Worldwide</span></li>
+          <li>Bespoke Paint & Leather Commissioning <span>Factory Direct</span></li>
+          <li>Climate-Controlled Vault Storage <span>24/7 Security</span></li>
+          <li>Private Track Day Experiences <span>Members Only</span></li>
+        </ul>
+        <button class="btn" onclick="openBooking()">Speak With a Specialist</button>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="private-viewing" class="cta reveal">
+      <div class="eyebrow" style="justify-content: center;">Private Appointments</div>
+      <h2>Arrange Your Showroom Experience</h2>
+      <p>
+        Experience our collection in complete privacy at our Geneva or Monaco galleries, or schedule a live high-definition virtual walkaround with a senior specialist.
+      </p>
+      <button class="btn btn-solid" onclick="openBooking()">Request Private Viewing</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand" style="font-size: 1rem;"><span>◆</span> AURELIA MOTORS</div>
+    <div>© 2026 Aurelia Motors Atelier. All rights reserved.</div>
+  </footer>
+
+  <!-- Car Details Modal -->
+  <div class="modal-overlay" id="carModal" onclick="closeOnBackdrop(event, 'carModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('carModal')">&times;</button>
+      <img id="mImg" class="modal-hero" src="" alt="" />
+      <div class="modal-body">
+        <h3 id="mTitle"></h3>
+        <div class="modal-price" id="mPrice"></div>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-specs" id="mSpecs"></div>
+        <button class="btn btn-solid" id="mInquireBtn">Inquire About This Vehicle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal" onclick="closeOnBackdrop(event, 'bookingModal')">
+    <div class="modal" style="max-width: 540px;">
+      <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+      <div class="modal-body">
+        <div class="eyebrow" style="margin-bottom: 10px;">Private Concierge</div>
+        <h3>Schedule a Viewing</h3>
+        <p class="modal-desc" style="margin-bottom: 20px;">
+          Our specialists will respond within two hours to confirm your appointment.
+        </p>
+        <form class="form-grid" onsubmit="submitBooking(event)">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <select id="bVehicle" required>
+            <option value="">Select Vehicle of Interest</option>
+          </select>
+          <select required>
+            <option value="">Preferred Appointment Type</option>
+            <option>Private Showroom Visit</option>
+            <option>Live Virtual Walkaround</option>
+            <option>Bespoke Sourcing Request</option>
+          </select>
+          <textarea rows="3" placeholder="Additional preferences or dates..."></textarea>
+          <button type="submit" class="btn btn-solid" style="width: 100%;">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cars = [
+      {
+        id: 1,
+        name: "Valkyrie Apex R",
+        category: "hypercar",
+        year: 2026,
+        price: "$3,450,000",
+        badge: "1 of 25",
+        image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
+        power: "1,140 HP",
+        accel: "2.2 s",
+        topSpeed: "402 km/h",
+        engine: "6.5L V12 Hybrid",
+        drivetrain: "RWD",
+        mileage: "120 km",
+        description: "Engineered with active carbon aerodynamics and a naturally aspirated V12 paired with an axial-flux electric motor, the Apex R delivers uncompromising track precision wrapped in sculptural carbon bodywork."
+      },
+      {
+        id: 2,
+        name: "Solstice GT Coupe",
+        category: "gt",
+        year: 2025,
+        price: "$385,000",
+        badge: "New Arrival",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
+        power: "715 HP",
+        accel: "3.1 s",
+        topSpeed: "340 km/h",
+        engine: "5.2L Twin-Turbo V12",
+        drivetrain: "RWD",
+        mileage: "480 km",
+        description: "Finished in bespoke Obsidian Metallic over hand-stitched Cognac aniline leather, the Solstice GT effortlessly crosses continents with serene acoustic isolation and effortless V12 torque."
+      },
+      {
+        id: 3,
+        name: "Nocturne E-Spectre",
+        category: "electric",
+        year: 2026,
+        price: "$490,000",
+        badge: "Bespoke Spec",
+        image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=80",
+        power: "1,020 HP",
+        accel: "1.9 s",
+        topSpeed: "355 km/h",
+        engine: "Tri-Motor Electric",
+        drivetrain: "AWD",
+        mileage: "85 km",
+        description: "Whisper-quiet grand touring reimagined. With a solid-state battery offering 740 km of range and an interior trimmed in brushed titanium and cashmere, the E-Spectre defines modern luxury."
+      },
+      {
+        id: 4,
+        name: "Sovereign V8 Atelier",
+        category: "suv",
+        year: 2026,
+        price: "$420,000",
+        badge: "Collector Grade",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80",
+        power: "640 HP",
+        accel: "3.4 s",
+        topSpeed: "306 km/h",
+        engine: "4.0L Twin-Turbo V8",
+        drivetrain: "AWD",
+        mileage: "210 km",
+        description: "Combining commanding road presence with rear-cabin lounge seating, active air suspension, and bespoke picnic hampers crafted from walnut and saddle leather."
+      },
+      {
+        id: 5,
+        name: "Monza Stradale",
+        category: "hypercar",
+        year: 2025,
+        price: "$2,890,000",
+        badge: "Rare Allocation",
+        image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80",
+        power: "986 HP",
+        accel: "2.4 s",
+        topSpeed: "388 km/h",
+        engine: "4.0L V8 Plug-in Hybrid",
+        drivetrain: "AWD",
+        mileage: "340 km",
+        description: "Born directly from endurance racing heritage, the Monza Stradale features a titanium exhaust, forged magnesium wheels, and a cockpit angled entirely toward the driver."
+      },
+      {
+        id: 6,
+        name: "Vespera Cabriolet",
+        category: "gt",
+        year: 2026,
+        price: "$460,000",
+        badge: "Monaco Edition",
+        image: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+        power: "670 HP",
+        accel: "3.2 s",
+        topSpeed: "325 km/h",
+        engine: "4.0L Twin-Turbo V8",
+        drivetrain: "RWD",
+        mileage: "190 km",
+        description: "An open-air masterpiece tailored for coastal drives. The acoustic soft-top retracts in 11 seconds at speeds up to 50 km/h, revealing a bespoke cream-and-espresso cabin."
+      }
+    ];
+
+    const grid = document.getElementById('carGrid');
+    const bVehicle = document.getElementById('bVehicle');
+
+    // Populate dropdown
+    cars.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.name;
+      opt.textContent = `${c.year} ${c.name} — ${c.price}`;
+      bVehicle.appendChild(opt);
+    });
+
+    function renderCars(filter = 'all') {
+      const list = filter === 'all' ? cars : cars.filter(c => c.category === filter);
+      grid.innerHTML = list.map(car => `
+        <article class="card" onclick="openCar(${car.id})">
+          <div class="card-img-wrap">
+            <img src="${car.image}" alt="${car.name}" loading="lazy" />
+            <span class="badge">${car.badge}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${car.name}</h3>
+              <span class="card-price">${car.price}</span>
+            </div>
+            <div class="card-meta">${car.year} · ${car.engine} · ${car.mileage}</div>
+            <div class="card-specs">
+              <div class="spec-item"><span>Power</span><strong>${car.power}</strong></div>
+              <div class="spec-item"><span>0–100 km/h</span><strong>${car.accel}</strong></div>
+              <div class="spec-item"><span>Top Speed</span><strong>${car.topSpeed}</strong></div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderCars();
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCars(btn.dataset.filter);
+      });
+    });
+
+    // Modals
+    function openCar(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      document.getElementById('mImg').src = car.image;
+      document.getElementById('mTitle').textContent = `${car.year} ${car.name}`;
+      document.getElementById('mPrice').textContent = car.price;
+      document.getElementById('mDesc').textContent = car.description;
+      document.getElementById('mSpecs').innerHTML = `
+        <div class="spec-item"><span>Engine</span><strong>${car.engine}</strong></div>
+        <div class="spec-item"><span>Horsepower</span><strong>${car.power}</strong></div>
+        <div class="spec-item"><span>0–100 km/h</span><strong>${car.accel}</strong></div>
+        <div class="spec-item"><span>Top Speed</span><strong>${car.topSpeed}</strong></div>
+        <div class="spec-item"><span>Drivetrain</span><strong>${car.drivetrain}</strong></div>
+        <div class="spec-item"><span>Mileage</span><strong>${car.mileage}</strong></div>
+      `;
+      document.getElementById('mInquireBtn').onclick = () => {
+        closeModal('carModal');
+        openBooking(car.name);
+      };
+      document.getElementById('carModal').classList.add('open');
+    }
+
+    function openBooking(carName = '') {
+      if (carName) bVehicle.value = carName;
+      document.getElementById('bookingModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      alert('Thank you. Your private viewing request has been received by our concierge team.');
+      e.target.reset();
+      closeModal('bookingModal');
+    }
+
+    // Header scroll state
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Close modals with Escape
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal('carModal');
+        closeModal('bookingModal');
+      }
+    });
+  </script>
+</body>
+</html>
